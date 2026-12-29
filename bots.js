@@ -1,0 +1,20 @@
+const PPL=10000,ORD=300,BOTS=[3000,500],days=14,x0=180,x1=960,y0=625,y1=850,yv=v=>y1-(v-2.2)/(3.15-2.2)*(y1-y0);
+const E=BOTS.map(b=>ORD/(PPL+b)*100),wob=(d,k)=>(rnd(d*3+k*50+2)-.5)*.09*Math.sin(Math.PI*d/days),at=(j,k,f)=>mix(mix(3,E[k],out(j/days*.75)/out(.75))+wob(j,k),3+wob(j,k)*.6,f);
+const CAPS=[[0,'Your tool says B won by 24%.'],[2.4,'But look who visited.'],[4.5,'Bots never buy. They drag A down.'],[6.9,'Now take the bots out.'],[8.6,'There was never a winner.'],[10.6,'Three checks before you trust a win.']];
+function scene(t){frame(t,'Your winning test','might just be bots',CAPS,'Checkout button test','Conversion rate, 14 days','Example numbers, not a real client');
+ const on=out(seg(t,7.05,7.3)),f=io(seg(t,7.3,8.3)),rv=out(seg(t,2.7,3.6));
+ txt('Exclude bots',846,436,'500 31px',ink,'right');rr(866,403,92,48,24,on>.5?ink:'#C9CDD6');c.beginPath();c.arc(890+44*on,427,19,0,7);c.fillStyle='#fff';c.fill();
+ const w=1-out(seg(t,7.15,7.4)),z=out(seg(t,8.3,8.65));
+ fadeIn(w,()=>{rr(108,500,864,92,16,'#DDF3EA');txt('Winner: B, +24%',136,560,'600 44px','#0A6B4A','left',-1);txt('99% confidence',944,558,'500 32px','#0A6B4A','right')});
+ fadeIn(z,()=>{rr(108,500,864,92,16,'#F0F1F4');txt('No difference',136,560,'600 44px',ink,'left',-1);txt('3,500 bots removed',944,558,'500 32px',bot,'right')});
+ [2.5,3].forEach(v=>{c.fillStyle=ln;c.fillRect(x0,yv(v),x1-x0,2);txt(v.toFixed(1)+'%',x0-14,yv(v)+10,'400 28px',mut,'right')});txt('Day 1',x0,892,'400 28px',mut);txt('Day 14',x1,892,'400 28px',mut,'right');
+ [A,B].forEach((col,k)=>{c.beginPath();for(let d=0;d<=days;d++){const x=mix(x0,x1,d/days),y=yv(at(d,k,f));d?c.lineTo(x,y):c.moveTo(x,y)}c.strokeStyle=col;c.lineWidth=7;c.lineJoin=c.lineCap='round';c.stroke();c.beginPath();c.arc(x1,yv(at(days,k,f)),12,0,7);c.fillStyle=col;c.fill()});
+ [A,B].forEach((col,k)=>{const y=962+k*122,b=BOTS[k]*(1-f),v=Math.round(PPL+b),u=864/13000,pw=PPL*u,bw=b*u;
+  txt('Version '+'AB'[k],108,y,'600 36px',ink,'left',-.5);txt(v.toLocaleString('en')+' visitors',590,y,'400 32px',mut,'right');txt(ORD+' orders',782,y,'400 32px',mut,'right');txt((ORD/v*100).toFixed(2)+'%',972,y,'600 40px',ink,'right',-1);
+  rr(108,y+20,pw+bw,40,8,col);
+  if(bw>1)fadeIn(rv,()=>{c.save();c.beginPath();c.rect(108+pw,y+20,bw,40);c.clip();rr(108,y+20,pw+bw,40,8,bot);c.restore()});
+  fadeIn(rv,()=>txt('10,000 people',126,y+51,'500 29px','#fff'));
+  const la=rv*(1-seg(t,7.3,7.5));fadeIn(la,()=>k?txt('500 bots',108+pw+bw+12,y+51,'600 29px',bot):txt('3,000 bots',108+pw+24,y+51,'600 29px','#fff'))});
+ fadeIn(rv,()=>txt('Same people. Same orders. Only the bots differ.',108,1204,'500 32px',ink,'left',-.4));
+ const m=io(seg(t,5.9,6.9)),ex=io(seg(t,8.5,9.3));if(t>5.8&&t<9.3)cursor(mix(mix(760,918,m),1010,ex),mix(mix(1420,434,m),1420,ex),1-.16*Math.sin(Math.PI*seg(t,6.93,7.17)));
+ panel(t,10.6,'Before you trust a winner',[['1','Compare visitor counts','A 50/50 test at 13,000 vs 10,500? Stop.'],['2','Compare orders, not only the rate','300 vs 300 means no extra sales.'],['3','Filter bots, then look again','Use the same filter on both versions.']])}

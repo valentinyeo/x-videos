@@ -1,0 +1,9 @@
+const R=[['Shopify',77,'Same add-to-cart direction as real buyers? 50 stores','The catch: Shopify tested its own tool.',50],['ETH Zurich + Adobe',67,'Did AI pick the version that really won? 47 tests','The catch: over 80% only on its surest 30%.',50],['Amazon researchers',70,'Did AI call up or down correctly? 67 tests','The catch: always saying “up” gets 57%.',57]],ST=[2.8,5,7.2];
+const CAPS=[[0,'Three 2026 studies. Right 67% to 77% of the time.'],[2.5,'Sounds good. Now the small print.'],[10,'So what are they good for?']];
+function scene(t){frame(t,'Can AI visitors pick','your A/B test winner?',CAPS,'AI visitors vs real results','How often AI was right','arXiv 2605.19219, 2603.01024, 2608.02345');
+ c.fillStyle=ink;c.fillRect(716,402,5,34);txt('Coin flip, 50%',972,430,'500 32px',ink,'right');
+ R.forEach(([n,s,q,k,g],i)=>{const y=556+i*236,on=out(seg(t,ST[i],ST[i]+.45)),nx=ST[i+1]||9.6,act=on*(1-seg(t,nx-.1,nx+.2)),dim=t>ST[0]-.2&&t<9.7?mix(1,.38,Math.min(seg(t,ST[0]-.2,ST[0]+.1),1-seg(t,9.4,9.7))*(1-act)):1;
+  c.fillStyle=ln;c.fillRect(108,y-56,864,2);fadeIn(dim,()=>{txt(n,108,y,'600 40px',ink,'left',-1);txt(s+'%',972,y+4,'600 60px',ink,'right',-2);txt(q,108,y+44,'400 31px',mut,'left',-.5);
+   rr(108,y+68,864,30,8,'#ECEEF2');rr(108,y+68,864*s/100,30,8,A);const m=108+864*mix(50,g,i==2?io(seg(t,ST[2]+.5,ST[2]+1.2)):0)/100;c.fillStyle='#fff';c.fillRect(m-4,y+60,13,46);c.fillStyle=ink;c.fillRect(m-1,y+60,6,46)});
+  fadeIn(on*(act>0||t>9.4?Math.max(act,dim):dim),()=>txt(k,108+(1-on)*24,y+146,'600 34px',bot,'left',-.6))});
+ panel(t,10,'Should you use AI visitors?',[['v','Yes: shortlist ideas to test','When you have more ideas than traffic.',B],['x','No: call the winner','Even the best score missed about 1 in 4.',bot],['x','No: rank these three studies','Each one measured something different.',bot]])}
